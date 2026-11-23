@@ -140,15 +140,17 @@ export function ExpenseList() {
             return (
               <div key={month} className="w-full">
                 <div className="sticky top-0 z-10 flex flex-row justify-between bg-gray-300 px-1 shadow-sm">
-                  <h2 className="font-semibold uppercase flex flex-row items-center gap-1">
+                  <h2 className="font-semibold text-sm md:text-base uppercase flex flex-row items-center gap-1">
                     {formatMonth(month)}
                     <span
-                      className={`text-sm normal-case ${status === 'surplus' ? 'text-green-800' : status === 'balanced' ? 'text-foreground' : 'text-red-600'}`}
+                      className={`md:text-sm text-xs normal-case ${status === 'surplus' ? 'text-green-800' : status === 'balanced' ? 'text-foreground' : 'text-red-600'}`}
                     >
                       [{formatIDR(value)}]
                     </span>
                   </h2>
-                  <p>{formatIDR(totalExpenses)}</p>
+                  <p className="text-sm md:text-base">
+                    {formatIDR(totalExpenses)}
+                  </p>
                 </div>
                 <ul className="flex flex-col rounded-b-md">
                   {expenses?.map((item) => (
@@ -156,10 +158,12 @@ export function ExpenseList() {
                       key={item.id}
                       className="rounded-md w-full bg-gray-100 p-1 px-2 cursor-pointer hover:bg-amber-50 flex justify-between"
                     >
-                      <span className="flex-1 truncate">{item.Product}</span>
+                      <span className="flex-1 truncate text-sm md:text-base">
+                        {item.Product}
+                      </span>
                       <div className="flex flex-row justify-between gap-1 flex-1 text-sm md:text-base">
-                        <span className="text-sm">{item.Date}</span>
-                        <span>
+                        <span className="text-xs md:text-sm">{item.Date}</span>
+                        <span className="text-sm md:text-base">
                           {new Intl.NumberFormat('id-ID', {
                             style: 'currency',
                             currency: 'IDR',
