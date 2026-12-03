@@ -1,6 +1,7 @@
 import { queryDataSource } from '@/lib/notion/queries';
 import { createDailyTask, updateDailyTask } from '@/lib/notion/mutations';
 import { mapDailyTaskItem } from '@/lib/notion/mapper';
+import { getCurrentDate } from '@/lib/utils';
 
 export async function GET() {
   try {
@@ -13,12 +14,7 @@ export async function GET() {
       );
     }
 
-    const currentDate = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'Asia/Jakarta',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).format(new Date());
+    const currentDate = getCurrentDate();
 
     // Find today's task
     const response = await queryDataSource(dataSourceId, {

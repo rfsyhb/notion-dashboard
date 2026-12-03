@@ -3,7 +3,7 @@
 import { FormEvent, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { z } from 'zod';
-import { getToday } from '@/lib/helper';
+import { getToday } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { getAuthStatus } from '@/lib/auth/auth';
 import { EXPENSE_CATEGORIES } from '@/features/expenses/types';

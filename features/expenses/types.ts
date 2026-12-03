@@ -27,6 +27,7 @@ export type GetExpensesPayload = {
 export type InputExpensePayload = Omit<Expense, 'id'> & {
   imageFileUploadId?: string;
   imageName?: string;
+  monthlyFinancialSummaryId: string;
 };
 
 export type NetBalance = {

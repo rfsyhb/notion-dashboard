@@ -39,6 +39,14 @@ export async function createExpense(input: InputExpensePayload) {
         number: input.IDR,
       },
 
+      'monthly-financial-summary': {
+        relation: [
+          {
+            id: input.monthlyFinancialSummaryId,
+          },
+        ],
+      },
+
       Category: {
         select: {
           name: input.Category,

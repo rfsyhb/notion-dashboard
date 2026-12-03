@@ -4,6 +4,9 @@ import { uploadFileToNotion } from '@/lib/notion/upload';
 import { mapExpenseItem } from '@/features/expenses/mapper';
 import { createExpense } from '@/features/expenses/mutations';
 import { isExpenseCategory } from '@/features/expenses/utils';
+import { notion } from '@/lib/notion/client';
+import { getCurrentMonthKey } from '@/lib/utils';
+import { createMonthlyFinancialSummary } from '@/features/monthlyFinancialSummary/mutations';
 
 export async function GET() {
   try {
@@ -110,6 +113,27 @@ export async function POST(request: Request) {
       imageName = image.name;
     }
 
+    // Handle id for relation to monthly summary page
+    const monthKey = getCurrentMonthKey();
+    const summaryDataResponse = await notion.dataSources.query({
+      data_source_id: process.env
+        .NOTION_MONTHLY_SUMMARY_DATA_SOURCE_ID as string,
+      filter: {
+        property: 'Month',
+        title: {
+          equals: monthKey,
+        },
+      },
+      page_size: 1,
+    });
+
+    // get or create monthly summary page
+    const monthlySummaryPageId =
+      summaryDataResponse.results[0]?.id ??
+      (await createMonthlyFinancialSummary({
+        Month: monthKey,
+      }));
+
     const page = await createExpense({
       Product: product,
       Date: date,
@@ -117,6 +141,7 @@ export async function POST(request: Request) {
       Category: category,
       imageFileUploadId,
       imageName,
+      monthlyFinancialSummaryId: monthlySummaryPageId,
     });
 
     if (!isFullPage(page)) {
